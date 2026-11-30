@@ -76,8 +76,8 @@
   }
 
   // ---- Step tracking: smmTrack() and smmSwipeTally() come from smm-track.js (loaded first) ----
-  function track(event, detail) {
-    if (window.smmTrack) window.smmTrack(event, detail);
+  function track(event, detail, key) {
+    if (window.smmTrack) window.smmTrack(event, detail, key);
   }
 
   // ---- Screens ----
@@ -251,7 +251,7 @@
     stage.appendChild(el('p', 'bz-signup-body', COPY.signupBody));
     stage.appendChild(el('p', 'bz-signup-small', COPY.signupSmall));
     formIntoCard();
-    track('reached_form');
+    formSeen('card');
   }
 
   var formBox = form && form.closest ? form.closest('.sib-form') : null;
@@ -403,8 +403,8 @@
 
   // After the real form is sent (with a name, an email and the consent box ticked), wait for Brevo's
   // answer: form_submitted when it confirms the signup, form_error when it shows its error message
-  // (detail: "card" for the step 6 form, "bottom" for the form at the end of the page; form_error also
-  // carries Brevo's HTTP status and reply where brevo-debug.js is loaded).
+  // (detail: which form, see formLabel below, e.g. "after_tool;card"; form_error also carries Brevo's
+  // HTTP status and reply where brevo-debug.js is loaded: "top;400;{...}").
   // Brevo confirms either by showing its success message or, when the form has a thank-you page
   // set, by sending the visitor there; leaving the page while waiting, with no error shown, counts
   // as that redirect.
@@ -418,13 +418,14 @@
     var from = waitingFor;
     waitingFor = null;
     clearInterval(waitTimer);
-    if (event !== 'form_error') return track(event, from);
+    var label = formLabel(from);
+    if (event !== 'form_error') return track(event, label, from);
     // On pages that load brevo-debug.js, add Brevo's HTTP status and reply: "card;400;{...}"
     var tries = 0;
     (function report() {
       var last = window.smmBrevoLast;
       if (!last && window.smmBrevoLast !== undefined && tries++ < 5) return setTimeout(report, 200);
-      track(event, last ? from + ';' + last.status + ';' + last.body : from);
+      track(event, last ? label + ';' + last.status + ';' + last.body : label, from);
     })();
   }
   window.addEventListener('pagehide', function () {
@@ -437,6 +438,33 @@
     for (var si = 0; si < spots.length; si++) {
       spots[si].appendChild(makeCopy('bzs' + si + '-', spots[si].getAttribute('data-form-copy') || 'bottom', true));
     }
+  }
+
+  // Which form a reached_form / form_submitted / form_error is about, in the event's detail:
+  //   "top"               a form above the tool (B's form in the teal section)
+  //   "after_tool;card"   the form in the tool's last step
+  //   "after_tool;bottom" the form at the end of the page, below the tool (A's pink section, B's copy)
+  var formSpots = {};                         // where -> the element that holds that form on the page
+  if (formBox) formSpots[homeWhere] = (home && home.querySelector('.fn-form-wrap')) || home || formBox;
+  var copySpots = document.querySelectorAll('[data-form-copy]');
+  for (var ci = 0; ci < copySpots.length; ci++) formSpots[copySpots[ci].getAttribute('data-form-copy') || 'bottom'] = copySpots[ci];
+  function formLabel(where) {
+    if (where === 'card') return 'after_tool;card';
+    var spot = formSpots[where];
+    var above = spot && root.compareDocumentPosition && (root.compareDocumentPosition(spot) & 2); // spot comes before the tool
+    return above ? 'top' : 'after_tool;' + where;
+  }
+  function formSeen(where) { track('reached_form', formLabel(where), where); }
+  // reached_form for the forms on the page, when a quarter of the form is on screen
+  if ('IntersectionObserver' in window) {
+    Object.keys(formSpots).forEach(function (where) {
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (en) {
+          if (en.isIntersecting && document.visibilityState !== 'hidden') { formSeen(where); io.disconnect(); }
+        });
+      }, { threshold: 0.25 });
+      io.observe(formSpots[where]);
+    });
   }
 
   if (form) form.addEventListener('submit', function () {
