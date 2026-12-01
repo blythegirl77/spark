@@ -42,7 +42,7 @@
   <link rel="stylesheet" href="https://sibforms.com/forms/end-form/build/sib-styles.css">
   <link rel="stylesheet" href="/style.css?v=21">
   <link rel="stylesheet" href="/buzzword.css?v=15">
-  <link rel="stylesheet" href="/funnel.css?v=7">
+  <link rel="stylesheet" href="/funnel.css?v=8">
   <!-- Visit ping and Buzzword Swipe step tracking (cookieless). Early so quick visits still count. -->
   <script defer src="/smm-track.js?v=5"></script>
   <!-- Before Brevo's script: trims form values to 200 characters and keeps Brevo's reply for error reports -->
@@ -62,12 +62,47 @@
     <p class="fn-sub">A free 7-day writing challenge for small business owners who don’t want to hate marketing so much. About 15 minutes a day, right in your inbox.</p>
   </section>
 
-  <section class="fn-sec fn-cream fn-tool fn-center" data-section="tool">
-    <h2 class="fn-h2">First see the difference. Then feel it.</h2>
-    <img class="fn-diff-art" src="/assets/funnel/scribble-to-heart-dark.webp" alt="" aria-hidden="true" width="380" height="115">
-    <!-- Buzzword Swipe tool (buzzword.js / buzzword.css / buzzwords.json, shared by both pages). Its last step holds the sign-up form. -->
-    <div class="bz" id="buzzword-swipe" data-smm-tool data-copy="{&quot;introTitle&quot;: &quot;Pick the words you’ve caught yourself writing, then see how a line like yours sounds when it becomes a real moment.&quot;, &quot;introSub&quot;: &quot;&quot;, &quot;industryTitle&quot;: &quot;&quot;}" data-src="/buzzwords.json?v=3">
-      <div class="bz-stage"></div>
+  <section class="fn-sec fn-kh fn-kh-light" data-section="knot-to-heart" data-smm-tool>
+    <div class="fn-kh-wrap">
+      <h2 class="fn-kh-title">On a dating app or a business website, it’s the same knot.</h2>
+
+      <div class="fn-kh-cloud" aria-label="Lines from dating profiles and business websites">
+        <svg class="fn-kh-rings" aria-hidden="true" viewBox="0 0 342 250" preserveAspectRatio="none" fill="none" stroke="currentColor" stroke-width="1.5"><ellipse cx="171" cy="125" rx="150" ry="95"/><ellipse cx="160" cy="118" rx="120" ry="70" transform="rotate(-12 160 118)"/><ellipse cx="182" cy="132" rx="130" ry="80" transform="rotate(14 182 132)"/></svg>
+        <span class="fn-kh-chip" style="left:4.1%;top:10.4%;transform:rotate(-6deg)">I love to travel</span>
+        <span class="fn-kh-chip is-biz" style="left:54.4%;top:5.6%;transform:rotate(5deg)">Holistic</span>
+        <span class="fn-kh-chip is-biz" style="left:43.9%;top:24.8%;transform:rotate(-3deg)">Unlock your potential</span>
+        <span class="fn-kh-chip" style="left:1.8%;top:36.8%;transform:rotate(4deg)">Down to earth</span>
+        <span class="fn-kh-chip" style="left:36.3%;top:46.4%;transform:rotate(-8deg)">I love to laugh</span>
+        <span class="fn-kh-chip is-biz" style="left:66.1%;top:52%;transform:rotate(7deg)">Empowering</span>
+        <span class="fn-kh-chip is-biz" style="left:6.4%;top:64.8%;transform:rotate(-4deg)">Clarity &amp; confidence</span>
+        <span class="fn-kh-chip" style="left:57.3%;top:76%;transform:rotate(3deg)">Dog person</span>
+      </div>
+
+      <div class="fn-kh-legend">
+        <span><i aria-hidden="true"></i>Dating profiles</span>
+        <span><i class="is-biz" aria-hidden="true"></i>Business websites</span>
+      </div>
+
+      <p class="fn-kh-lead">Buzzwords feel like a performance. Like you’re trying to convince someone of something that feels kind of fake.</p>
+
+      <!-- Arrow and heart from the site's scribble-to-heart drawing (assets/funnel/scribble-to-heart-dark.webp) -->
+      <img class="fn-kh-turn" src="/assets/funnel/arrow-to-heart-dark.webp" alt="" aria-hidden="true" width="491" height="217">
+
+      <div class="fn-kh-examples">
+        <div class="fn-kh-ex">
+          <p class="fn-kh-label">Health &amp; wellness</p>
+          <p class="fn-kh-buzz"><s>A relaxing, restorative massage</s></p>
+          <p class="fn-kh-quote">“Somewhere around minute twenty, your shoulders drop half an inch, and you realize you’ve been holding them up since Tuesday.”</p>
+        </div>
+        <div class="fn-kh-ex">
+          <p class="fn-kh-label">Coaching &amp; consulting</p>
+          <p class="fn-kh-buzz"><s>Gain the clarity and confidence to reach your goals</s></p>
+          <p class="fn-kh-quote">“Somewhere in our second call, you stop saying ‘I should’ and start saying ‘On Tuesday, I’m going to.’”</p>
+        </div>
+      </div>
+
+      <!-- Takes the visitor to the sign-up form at the bottom of the page (logged as cta_clicked "knot_button") -->
+      <a class="fn-kh-btn" href="#signup" data-smm-click="knot_button">Send me Day 1</a>
     </div>
   </section>
 

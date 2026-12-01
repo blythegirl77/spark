@@ -162,7 +162,7 @@ body.fn .bz-next { font-size: 14px; font-weight: 700; letter-spacing: .08em; }
 .fn-kh-wrap > p, .fn-kh-ex p { margin: 0; }
 .fn-kh-title { margin: 0; font-size: clamp(1.15rem, 3vw, 1.35rem); font-weight: 400; line-height: 1.5; letter-spacing: .12em; }
 .fn-kh-cloud { position: relative; width: 100%; max-width: 480px; aspect-ratio: 342 / 250; margin: 0 auto; border-radius: 20px; }
-.fn-kh-rings { position: absolute; inset: 0; width: 100%; height: 100%; }
+.fn-kh-rings { position: absolute; inset: 0; width: 100%; height: 100%; color: #3A404C; }
 .fn-kh-chip { position: absolute; white-space: nowrap; border: 1px solid #5A6170; background: #171B22; border-radius: 999px; padding: .45em .85em; font-size: clamp(10.5px, 3.3vw, 14px); line-height: 1.2; letter-spacing: 0; color: #F2EFEA; }
 .fn-kh-chip.is-biz { border-color: #E8B866; color: #E8B866; }
 .fn-kh-legend { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px 24px; font-size: 12px; letter-spacing: .06em; color: #C9CDD4; }
@@ -181,3 +181,17 @@ body.fn .bz-next { font-size: 14px; font-weight: 700; letter-spacing: .08em; }
 .fn-kh-btn:hover { background: #FFFFFF; }
 .fn-kh-btn:focus-visible { outline: 3px solid #E8B866; outline-offset: 3px; }
 @media (max-width: 360px) { .fn-kh-chip { font-size: 10px; padding: .4em .7em; } }
+
+/* A: the same section in the light theme (cream, like A's other light sections) */
+.fn-kh-light { background: var(--fn-cream); color: var(--fn-dark); }
+.fn-kh-light .fn-kh-rings { color: #CFC8BC; }
+.fn-kh-light .fn-kh-chip { background: var(--fn-cream); border-color: #8E939C; color: var(--fn-dark); }
+.fn-kh-light .fn-kh-chip.is-biz, .fn-kh-light .fn-kh-label { border-color: #A8721A; color: #8A5B10; }
+.fn-kh-light .fn-kh-legend { color: #4A5160; }
+.fn-kh-light .fn-kh-legend i { border-color: #8E939C; }
+.fn-kh-light .fn-kh-legend i.is-biz { border-color: #A8721A; }
+.fn-kh-light .fn-kh-ex { border-color: #D6CFC3; }
+.fn-kh-light .fn-kh-buzz { color: #7A7F88; }
+.fn-kh-light .fn-kh-btn { background: var(--fn-dark); color: #FFFFFF !important; }
+.fn-kh-light .fn-kh-btn:hover { background: #2A323E; }
+.fn-kh-light .fn-kh-btn:focus-visible { outline-color: var(--fn-pink); }
