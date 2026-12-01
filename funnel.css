@@ -154,3 +154,29 @@ body.fn .bz-signup-small, body.fn .bz-after-btn { font-size: 12px; line-height: 
 body.fn .bz-q-ask { font-size: 14px; }
 body.fn .bz-q-answer { font-size: 13px; }
 body.fn .bz-next { font-size: 14px; font-weight: 700; letter-spacing: .08em; }
+
+/* B: "Knot to heart" section (in place of the Buzzword Swipe tool on /challenge-b), Dec 2026 mockup */
+.fn-kh { background: #171B22; color: #F2EFEA; font-family: Inter, system-ui, sans-serif; }
+.fn-kh-wrap { display: flex; flex-direction: column; gap: 32px; max-width: 342px; margin: 0 auto; }
+.fn-kh-wrap > p, .fn-kh-ex p { margin: 0; }
+.fn-kh-title { margin: 0; font-family: var(--fn-mono); font-size: 22px; font-weight: 400; line-height: 1.35; letter-spacing: 0; }
+.fn-kh-cloud { position: relative; height: 250px; border-radius: 20px; font-family: Inter, system-ui, sans-serif; }
+.fn-kh-rings { position: absolute; inset: 0; width: 100%; height: 100%; }
+.fn-kh-chip { position: absolute; white-space: nowrap; border: 1px solid #5A6170; background: #171B22; border-radius: 999px; padding: 6px 12px; font-size: 14px; line-height: 1.2; color: #F2EFEA; }
+.fn-kh-chip.is-biz { border-color: #E8B866; color: #E8B866; }
+.fn-kh-legend { display: flex; flex-wrap: wrap; gap: 16px; font-size: 12px; color: #C9CDD4; }
+.fn-kh-legend span { display: flex; align-items: center; gap: 6px; }
+.fn-kh-legend i { width: 10px; height: 10px; box-sizing: border-box; border-radius: 999px; border: 1px solid #5A6170; }
+.fn-kh-legend i.is-biz { border-color: #E8B866; }
+.fn-kh-lead { font-family: var(--fn-mono); font-size: 19px; line-height: 1.5; }
+.fn-kh-turn { display: flex; align-items: center; justify-content: center; gap: 20px; }
+.fn-kh-turn svg { display: block; }
+.fn-kh-examples { display: flex; flex-direction: column; gap: 28px; }
+.fn-kh-ex { display: flex; flex-direction: column; gap: 8px; }
+.fn-kh-label { font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: #E8B866; }
+.fn-kh-quote { font-family: var(--fn-mono); font-size: 17px; line-height: 1.55; }
+.fn-kh-rule { height: 1px; background: #3A404C; }
+.fn-kh-form { padding-top: 8px; color: var(--fn-dark); text-align: left; }
+/* Narrow phones: smaller chips so the cloud stays inside the screen */
+@media (max-width: 380px) { .fn-kh-chip { font-size: 12px; padding: 5px 10px; } }
+@media (max-width: 340px) { .fn-kh-chip { font-size: 11px; padding: 4px 8px; } }

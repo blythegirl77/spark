@@ -42,7 +42,7 @@
   <link rel="stylesheet" href="https://sibforms.com/forms/end-form/build/sib-styles.css">
   <link rel="stylesheet" href="/style.css?v=21">
   <link rel="stylesheet" href="/buzzword.css?v=15">
-  <link rel="stylesheet" href="/funnel.css?v=2">
+  <link rel="stylesheet" href="/funnel.css?v=3">
   <!-- Visit ping and Buzzword Swipe step tracking (cookieless). Early so quick visits still count. -->
   <script defer src="/smm-track.js?v=4"></script>
   <!-- Before Brevo's script: trims form values to 200 characters and keeps Brevo's reply for error reports -->
@@ -184,12 +184,48 @@
     </div>
   </section>
 
-  <section class="fn-sec fn-dark fn-tool fn-center" data-section="tool">
-    <h2 class="fn-h2">First see the difference. Then feel it.</h2>
-    <img class="fn-diff-art" src="/assets/funnel/scribble-to-heart-white.webp" alt="" aria-hidden="true" width="380" height="115">
-    <!-- Buzzword Swipe tool (buzzword.js / buzzword.css / buzzwords.json, shared by both pages). Its last step holds the sign-up form. -->
-    <div class="bz" id="buzzword-swipe" data-smm-tool data-copy="{&quot;introTitle&quot;: &quot;Pick the words you’ve caught yourself writing, then see how a line like yours sounds when it becomes a real moment.&quot;, &quot;introSub&quot;: &quot;&quot;, &quot;industryTitle&quot;: &quot;&quot;}" data-src="/buzzwords.json?v=3">
-      <div class="bz-stage"></div>
+  <section class="fn-sec fn-kh" data-section="knot-to-heart" data-smm-tool>
+    <div class="fn-kh-wrap">
+      <h2 class="fn-kh-title">On a dating app or a business website, it’s the same knot.</h2>
+
+      <div class="fn-kh-cloud" aria-label="Lines from dating profiles and business websites">
+        <svg class="fn-kh-rings" aria-hidden="true" viewBox="0 0 342 250" preserveAspectRatio="none" fill="none" stroke="#3A404C" stroke-width="1.5"><ellipse cx="171" cy="125" rx="150" ry="95"/><ellipse cx="160" cy="118" rx="120" ry="70" transform="rotate(-12 160 118)"/><ellipse cx="182" cy="132" rx="130" ry="80" transform="rotate(14 182 132)"/></svg>
+        <span class="fn-kh-chip" style="left:4.1%;top:10.4%;transform:rotate(-6deg)">I love to travel</span>
+        <span class="fn-kh-chip is-biz" style="left:54.4%;top:5.6%;transform:rotate(5deg)">Holistic</span>
+        <span class="fn-kh-chip is-biz" style="left:43.9%;top:24.8%;transform:rotate(-3deg)">Unlock your potential</span>
+        <span class="fn-kh-chip" style="left:1.8%;top:36.8%;transform:rotate(4deg)">Down to earth</span>
+        <span class="fn-kh-chip" style="left:36.3%;top:46.4%;transform:rotate(-8deg)">I love to laugh</span>
+        <span class="fn-kh-chip is-biz" style="left:66.1%;top:52%;transform:rotate(7deg)">Empowering</span>
+        <span class="fn-kh-chip is-biz" style="left:6.4%;top:64.8%;transform:rotate(-4deg)">Clarity &amp; confidence</span>
+        <span class="fn-kh-chip" style="left:57.3%;top:76%;transform:rotate(3deg)">Dog person</span>
+      </div>
+
+      <div class="fn-kh-legend">
+        <span><i aria-hidden="true"></i>Dating profiles</span>
+        <span><i class="is-biz" aria-hidden="true"></i>Business websites</span>
+      </div>
+
+      <p class="fn-kh-lead">Buzzwords feel like a performance. Like you’re trying to convince someone of something that feels kind of fake.</p>
+
+      <div class="fn-kh-turn" aria-hidden="true">
+        <svg width="120" height="24" viewBox="0 0 120 24" fill="none" stroke="#F2EFEA" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 13c35-2 75-2 112-1"/><path d="M104 4l11 8-9 9"/></svg>
+        <svg width="56" height="56" viewBox="0 0 56 56" fill="none" stroke="#F2EFEA" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M28 50C14 38 4 28 6 16c2-9 13-12 20-4 2 2 2 6 2 9 0-3 1-7 3-9 7-8 18-5 20 4 2 12-9 22-23 34z"/></svg>
+      </div>
+
+      <div class="fn-kh-examples">
+        <div class="fn-kh-ex">
+          <p class="fn-kh-label">Health &amp; wellness</p>
+          <p class="fn-kh-quote">“Somewhere around minute twenty, your shoulders drop half an inch, and you realize you’ve been holding them up since Tuesday.”</p>
+        </div>
+        <div class="fn-kh-rule"></div>
+        <div class="fn-kh-ex">
+          <p class="fn-kh-label">Coaching &amp; consulting</p>
+          <p class="fn-kh-quote">“Somewhere in our second call, you stop saying ‘I should’ and start saying ‘On Tuesday, I’m going to.’”</p>
+        </div>
+      </div>
+
+      <!-- Sign-up: a copy of the page's form (buzzword.js) that submits the real one; button "Send me Day 1" -->
+      <div class="fn-kh-form" data-form-copy="knot" data-form-button="Send me Day 1"></div>
     </div>
   </section>
 
@@ -265,7 +301,7 @@
 
   <script src="/consent.js?v=5"></script>
   <script src="/attribution.js?v=6"></script>
-  <script src="/buzzword.js?v=22"></script>
+  <script src="/buzzword.js?v=23"></script>
 
   <!-- Brevo form script (handles submit, validation and the success/error messages) -->
   <script>

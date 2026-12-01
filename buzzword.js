@@ -3,8 +3,14 @@
 // Step 6 is the sign-up: the page's own Brevo form is moved into the card, and this script fills
 // its hidden INDUSTRY and BUZZWORDS fields. Written in plain ES5 for in-app browsers.
 (function () {
+  // Pages without the tool (/challenge-b since Dec 2026) still use this script for their form
+  // copies and the form events. The section that took the tool's place carries data-smm-tool, and
+  // forms are labelled "top" or "after_tool" by where they sit relative to it.
   var root = document.getElementById('buzzword-swipe');
-  if (!root) return;
+  var hasTool = !!root;
+  if (!root && !document.getElementById('sib-form')) return;
+  var anchor = root || document.querySelector('[data-smm-tool]');
+  if (!root) root = document.createElement('div');
 
   // Words shown by the tool (the same on both pages).
   var COPY = {
@@ -280,7 +286,7 @@
   // On submit it hands its answers to the real form and submits that.
   // Old pages style the copy through #sib-container, so the plain copy keeps that one id unless asked.
   function realField(id) { return document.getElementById(id); }
-  function makeCopy(prefix, where, renameAll) {
+  function makeCopy(prefix, where, renameAll, label) {
     prefix = prefix || 'bzc-';
     var c = template.cloneNode(true);
     var drop = c.querySelectorAll('input[type="hidden"], .input--hidden');
@@ -295,6 +301,7 @@
     f.removeAttribute('action'); f.removeAttribute('method'); f.removeAttribute('data-type');
     var btn = c.querySelector('button[type="submit"]');
     btn.setAttribute('form', f.id);
+    if (label) setLabel(btn, label);
     // Start from whatever was already typed
     c.querySelector('#' + prefix + 'FIRSTNAME').value = realField('FIRSTNAME').value;
     c.querySelector('#' + prefix + 'EMAIL').value = realField('EMAIL').value;
@@ -334,13 +341,13 @@
       }
     }, 300);
   }
-  function setButtonText(text) {
-    if (!submitBtn) return;
-    for (var i = submitBtn.childNodes.length - 1; i >= 0; i--) {
-      var nd = submitBtn.childNodes[i];
+  function setLabel(b, text) {
+    for (var i = b.childNodes.length - 1; i >= 0; i--) {
+      var nd = b.childNodes[i];
       if (nd.nodeType === 3 && nd.nodeValue.trim()) { nd.nodeValue = ' ' + text + ' '; return; }
     }
   }
+  function setButtonText(text) { if (submitBtn) setLabel(submitBtn, text); }
   function formIntoCard() {
     if (!formBox || formBox.parentNode === stage) return;
     formBox.className += ' bz-in-card';
@@ -436,7 +443,8 @@
   if (template) {
     var spots = document.querySelectorAll('[data-form-copy]');
     for (var si = 0; si < spots.length; si++) {
-      spots[si].appendChild(makeCopy('bzs' + si + '-', spots[si].getAttribute('data-form-copy') || 'bottom', true));
+      spots[si].appendChild(makeCopy('bzs' + si + '-', spots[si].getAttribute('data-form-copy') || 'bottom', true,
+        spots[si].getAttribute('data-form-button') || ''));
     }
   }
 
@@ -451,7 +459,7 @@
   function formLabel(where) {
     if (where === 'card') return 'after_tool;card';
     var spot = formSpots[where];
-    var above = spot && root.compareDocumentPosition && (root.compareDocumentPosition(spot) & 2); // spot comes before the tool
+    var above = spot && anchor && anchor.compareDocumentPosition && (anchor.compareDocumentPosition(spot) & 2); // spot comes before the tool
     return above ? 'top' : 'after_tool;' + where;
   }
   function formSeen(where) { track('reached_form', formLabel(where), where); }
@@ -485,6 +493,8 @@
       else if (tries > 100) { waitingFor = null; clearInterval(waitTimer); } // no answer after 30 s
     }, 300);
   }, true);
+
+  if (!hasTool) return;
 
   // Load the data; if it can't load, the tool stays empty and the page works as before.
   var xhr = new XMLHttpRequest();
