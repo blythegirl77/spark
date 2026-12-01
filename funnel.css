@@ -155,32 +155,30 @@ body.fn .bz-q-ask { font-size: 14px; }
 body.fn .bz-q-answer { font-size: 13px; }
 body.fn .bz-next { font-size: 14px; font-weight: 700; letter-spacing: .08em; }
 
-/* B: "Knot to heart" section (in place of the Buzzword Swipe tool on /challenge-b), Dec 2026 mockup */
-.fn-kh { background: #171B22; color: #F2EFEA; font-family: Inter, system-ui, sans-serif; }
-.fn-kh-wrap { display: flex; flex-direction: column; gap: 32px; max-width: 342px; margin: 0 auto; }
+/* B: "Knot to heart" section (in place of the Buzzword Swipe tool on /challenge-b), Dec 2026 mockup.
+   Same width and type as the other sections: 36rem column, Space Mono throughout. */
+.fn-kh { background: #171B22; color: #F2EFEA; font-family: var(--fn-mono); }
+.fn-kh-wrap { display: flex; flex-direction: column; gap: 36px; max-width: 36rem; margin: 0 auto; }
 .fn-kh-wrap > p, .fn-kh-ex p { margin: 0; }
-.fn-kh-title { margin: 0; font-family: var(--fn-mono); font-size: 22px; font-weight: 400; line-height: 1.35; letter-spacing: 0; }
-.fn-kh-cloud { position: relative; height: 250px; border-radius: 20px; font-family: Inter, system-ui, sans-serif; }
+.fn-kh-title { margin: 0; font-size: clamp(1.15rem, 3vw, 1.35rem); font-weight: 400; line-height: 1.5; letter-spacing: .12em; }
+.fn-kh-cloud { position: relative; width: 100%; max-width: 480px; aspect-ratio: 342 / 250; margin: 0 auto; border-radius: 20px; }
 .fn-kh-rings { position: absolute; inset: 0; width: 100%; height: 100%; }
-.fn-kh-chip { position: absolute; white-space: nowrap; border: 1px solid #5A6170; background: #171B22; border-radius: 999px; padding: 6px 12px; font-size: 14px; line-height: 1.2; color: #F2EFEA; }
+.fn-kh-chip { position: absolute; white-space: nowrap; border: 1px solid #5A6170; background: #171B22; border-radius: 999px; padding: .45em .85em; font-size: clamp(10.5px, 3.3vw, 14px); line-height: 1.2; letter-spacing: 0; color: #F2EFEA; }
 .fn-kh-chip.is-biz { border-color: #E8B866; color: #E8B866; }
-.fn-kh-legend { display: flex; flex-wrap: wrap; gap: 16px; font-size: 12px; color: #C9CDD4; }
-.fn-kh-legend span { display: flex; align-items: center; gap: 6px; }
+.fn-kh-legend { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px 24px; font-size: 12px; letter-spacing: .06em; color: #C9CDD4; }
+.fn-kh-legend span { display: flex; align-items: center; gap: 8px; }
 .fn-kh-legend i { width: 10px; height: 10px; box-sizing: border-box; border-radius: 999px; border: 1px solid #5A6170; }
 .fn-kh-legend i.is-biz { border-color: #E8B866; }
-.fn-kh-lead { font-family: var(--fn-mono); font-size: 19px; line-height: 1.5; }
+.fn-kh-lead { font-size: clamp(1rem, 3vw, 1.15rem); line-height: 1.75; letter-spacing: .08em; }
 .fn-kh-turn { display: flex; align-items: center; justify-content: center; gap: 20px; }
 .fn-kh-turn svg { display: block; }
 .fn-kh-examples { display: flex; flex-direction: column; gap: 16px; }
-.fn-kh-ex { display: flex; flex-direction: column; gap: 10px; padding: 20px; border: 1px solid #3A404C; border-radius: 16px; }
-.fn-kh-buzz { font-size: 14px; line-height: 1.4; color: #8A909B; }
+.fn-kh-ex { display: flex; flex-direction: column; gap: 12px; padding: clamp(20px, 4vw, 28px); border: 1px solid #3A404C; border-radius: 16px; }
+.fn-kh-label { font-size: 12px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: #E8B866; }
+.fn-kh-buzz { font-size: 13px; line-height: 1.6; letter-spacing: .02em; color: #8A909B; }
 .fn-kh-buzz s { text-decoration-thickness: 1px; }
-.fn-kh-label { font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: #E8B866; }
-.fn-kh-quote { font-family: var(--fn-mono); font-size: 17px; line-height: 1.55; }
-.fn-kh-btn { display: block; margin-top: 8px; padding: 14px; border-radius: 999px; background: #F2EFEA; color: #171B22 !important; font-family: Inter, system-ui, sans-serif; font-size: 16px; font-weight: 600; text-align: center; text-decoration: none; }
+.fn-kh-quote { font-size: 15px; line-height: 1.75; letter-spacing: .03em; }
+.fn-kh-btn { display: block; width: 100%; max-width: 360px; box-sizing: border-box; margin: 8px auto 0; padding: 14px 24px; border-radius: 999px; background: #F2EFEA; color: #171B22 !important; font-family: var(--fn-mono); font-size: .95rem; font-weight: 700; letter-spacing: .1em; text-align: center; text-decoration: none; }
 .fn-kh-btn:hover { background: #FFFFFF; }
 .fn-kh-btn:focus-visible { outline: 3px solid #E8B866; outline-offset: 3px; }
-#signup-bottom { scroll-margin-top: 0; }
-/* Narrow phones: smaller chips so the cloud stays inside the screen */
-@media (max-width: 380px) { .fn-kh-chip { font-size: 12px; padding: 5px 10px; } }
-@media (max-width: 340px) { .fn-kh-chip { font-size: 11px; padding: 4px 8px; } }
+@media (max-width: 360px) { .fn-kh-chip { font-size: 10px; padding: .4em .7em; } }
