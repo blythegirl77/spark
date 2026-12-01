@@ -17,6 +17,7 @@
  *   returned       came back after "left". detail: secs away
  *   left_again     left again after "returned". detail: total secs on screen;max scroll %;touched y/n
  *   left_unseen    the page went away without ever being shown (a preload nobody opened). detail: secs since load
+ *   cta_clicked    a button or link marked data-smm-click was clicked. detail: its name (e.g. knot_button)
  * The tool and the forms (buzzword.js) add industry_picked, buzzwords_picked, example_viewed, swiped,
  * reached_form, form_submitted, form_error through window.smmTrack(event, detail).
  */
@@ -201,6 +202,11 @@
       away = false; shownSince = Date.now();
       if (leaves && leaves < MAX_LEAVES) window.smmTrack('returned', Math.round((Date.now() - awaySince) / 1000));
     };
+    // Buttons and links marked data-smm-click="name": cta_clicked, detail name (once per name)
+    document.addEventListener('click', function (e) {
+      var t = e.target && e.target.closest ? e.target.closest('[data-smm-click]') : null;
+      if (t) { touched = true; window.smmTrack('cta_clicked', t.getAttribute('data-smm-click'), t.getAttribute('data-smm-click')); }
+    }, true);
     document.addEventListener('visibilitychange', function () { if (isHidden()) leave(); else back(); });
     document.addEventListener('prerenderingchange', back);
     window.addEventListener('pagehide', leave);

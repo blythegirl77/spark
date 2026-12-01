@@ -42,9 +42,9 @@
   <link rel="stylesheet" href="https://sibforms.com/forms/end-form/build/sib-styles.css">
   <link rel="stylesheet" href="/style.css?v=21">
   <link rel="stylesheet" href="/buzzword.css?v=15">
-  <link rel="stylesheet" href="/funnel.css?v=4">
+  <link rel="stylesheet" href="/funnel.css?v=5">
   <!-- Visit ping and Buzzword Swipe step tracking (cookieless). Early so quick visits still count. -->
-  <script defer src="/smm-track.js?v=4"></script>
+  <script defer src="/smm-track.js?v=5"></script>
   <!-- Before Brevo's script: trims form values to 200 characters and keeps Brevo's reply for error reports -->
   <script src="/brevo-debug.js?v=1"></script>
 </head>
@@ -225,8 +225,8 @@
         </div>
       </div>
 
-      <!-- Sign-up: a copy of the page's form (buzzword.js) that submits the real one; button "Send me Day 1" -->
-      <div class="fn-kh-form" data-form-copy="knot" data-form-button="Send me Day 1"></div>
+      <!-- Takes the visitor to the sign-up form at the bottom of the page (logged as cta_clicked "knot_button") -->
+      <a class="fn-kh-btn" href="#signup-bottom" data-smm-click="knot_button">Send me Day 1</a>
     </div>
   </section>
 
@@ -282,7 +282,7 @@
     <p>You don’t need this to run a good business.<br>But if that knot in your stomach sounds familiar,<br>Day 1 takes about 15 minutes.</p>
   </section>
 
-  <section class="fn-sec fn-pink fn-form-sec" data-section="form-bottom">
+  <section class="fn-sec fn-pink fn-form-sec" id="signup-bottom" data-section="form-bottom">
     <div class="fn-form-wrap">
       <img class="fn-form-arrow" src="/assets/funnel/arrow-curve-right.webp" alt="" aria-hidden="true" width="80" height="90">
       <div data-form-copy="bottom"></div>

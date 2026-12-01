@@ -177,7 +177,10 @@ body.fn .bz-next { font-size: 14px; font-weight: 700; letter-spacing: .08em; }
 .fn-kh-buzz s { text-decoration-thickness: 1px; }
 .fn-kh-label { font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: #E8B866; }
 .fn-kh-quote { font-family: var(--fn-mono); font-size: 17px; line-height: 1.55; }
-.fn-kh-form { padding-top: 8px; color: var(--fn-dark); text-align: left; }
+.fn-kh-btn { display: block; margin-top: 8px; padding: 14px; border-radius: 999px; background: #F2EFEA; color: #171B22 !important; font-family: Inter, system-ui, sans-serif; font-size: 16px; font-weight: 600; text-align: center; text-decoration: none; }
+.fn-kh-btn:hover { background: #FFFFFF; }
+.fn-kh-btn:focus-visible { outline: 3px solid #E8B866; outline-offset: 3px; }
+#signup-bottom { scroll-margin-top: 0; }
 /* Narrow phones: smaller chips so the cloud stays inside the screen */
 @media (max-width: 380px) { .fn-kh-chip { font-size: 12px; padding: 5px 10px; } }
 @media (max-width: 340px) { .fn-kh-chip { font-size: 11px; padding: 4px 8px; } }
