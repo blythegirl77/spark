@@ -170,8 +170,7 @@ body.fn .bz-next { font-size: 14px; font-weight: 700; letter-spacing: .08em; }
 .fn-kh-legend i { width: 10px; height: 10px; box-sizing: border-box; border-radius: 999px; border: 1px solid #5A6170; }
 .fn-kh-legend i.is-biz { border-color: #E8B866; }
 .fn-kh-lead { font-size: clamp(1rem, 3vw, 1.15rem); line-height: 1.75; letter-spacing: .08em; }
-.fn-kh-turn { display: flex; align-items: center; justify-content: center; gap: 20px; }
-.fn-kh-turn svg { display: block; }
+.fn-kh .fn-kh-turn { width: 170px; height: auto; margin: 0 auto; }
 .fn-kh-examples { display: flex; flex-direction: column; gap: 16px; }
 .fn-kh-ex { display: flex; flex-direction: column; gap: 12px; padding: clamp(20px, 4vw, 28px); border: 1px solid #3A404C; border-radius: 16px; }
 .fn-kh-label { font-size: 12px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: #E8B866; }
