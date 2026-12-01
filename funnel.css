@@ -195,3 +195,4 @@ body.fn .bz-next { font-size: 14px; font-weight: 700; letter-spacing: .08em; }
 .fn-kh-light .fn-kh-btn { background: var(--fn-dark); color: #FFFFFF !important; }
 .fn-kh-light .fn-kh-btn:hover { background: #2A323E; }
 .fn-kh-light .fn-kh-btn:focus-visible { outline-color: var(--fn-pink); }
+.fn-kh .fn-kh-sub { margin-bottom: -16px; }
