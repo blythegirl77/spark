@@ -1,0 +1,329 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Heroine’s Journey Tarot</title>
+  <!-- Prototype: not linked from the site and kept out of search results -->
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600&family=Inter:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #F5F1EB;
+      --ink: #1F2430;
+      --muted: #5E6573;
+      --line: #E2DCD2;
+      --panel: #FFFFFF;
+      /* One colour per suit (no card art yet) */
+      --major: #5B4B8A;     /* Major arcana: plum */
+      --story: #4F7CAC;     /* Story / Pens / Mind / Air: sky blue */
+      --emotions: #2A8C8C;  /* Emotions / Drops / Heart / Water: sea teal */
+      --body: #6F8F4E;      /* Body / Hands / Gut / Earth: moss green */
+      --wants: #D0772B;     /* Wants / Lanterns / Pelvis / Fire: lantern amber */
+    }
+    * { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; }
+    body { margin: 0; background: var(--bg); color: var(--ink); font-family: Inter, system-ui, sans-serif; font-size: 16px; line-height: 1.5; }
+    button { font: inherit; color: inherit; }
+
+    .page { max-width: 72rem; margin: 0 auto; padding: 40px 16px 64px; }
+    header { text-align: center; margin-bottom: 28px; }
+    h1 { margin: 0 0 6px; font-family: Fredoka, Inter, sans-serif; font-weight: 500; font-size: clamp(1.6rem, 4vw, 2.1rem); letter-spacing: .01em; }
+    .intro { margin: 0 auto; max-width: 34rem; color: var(--muted); }
+
+    .controls { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px 12px; margin: 0 0 12px; }
+    .btn { min-height: 44px; padding: 10px 20px; border-radius: 999px; border: 1.5px solid var(--ink); background: transparent; cursor: pointer; font-weight: 500; }
+    .btn:hover { background: rgba(31, 36, 48, .06); }
+    .btn-primary { background: var(--ink); color: #FFFFFF; min-width: 9rem; }
+    .btn-primary:hover { background: #343B4C; }
+    .btn:disabled { opacity: .4; cursor: default; }
+    .btn:focus-visible, .card:focus-visible, .linklike:focus-visible { outline: 3px solid var(--major); outline-offset: 3px; }
+    .count { text-align: center; margin: 0 0 6px; color: var(--muted); font-size: .9rem; }
+    .status { min-height: 1.5em; text-align: center; margin: 0 0 24px; color: var(--muted); font-size: .9rem; }
+    .empty-note { text-align: center; margin: 0 auto 24px; max-width: 28rem; padding: 14px 18px; border-radius: 14px; background: var(--panel); border: 1px solid var(--line); }
+    .empty-note p { margin: 0 0 10px; }
+
+    .legend { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 18px; margin: 0 0 28px; font-size: .8rem; color: var(--muted); }
+    .legend span { display: inline-flex; align-items: center; gap: 6px; }
+    .legend i { width: 10px; height: 10px; border-radius: 50%; background: var(--c); }
+
+    /* The table: cards side by side in the order drawn; one column on a phone */
+    .table { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 18px; align-items: start; }
+    .table:empty::before { content: "Draw a card to begin."; grid-column: 1 / -1; text-align: center; color: var(--muted); padding: 48px 0; border: 1.5px dashed var(--line); border-radius: 16px; }
+    @media (max-width: 480px) { .table { grid-template-columns: 1fr; } }
+
+    .card {
+      position: relative; display: flex; flex-direction: column; width: 100%; min-height: 300px;
+      padding: 18px 18px 16px; border: 1px solid var(--line); border-top: 8px solid var(--c); border-radius: 16px;
+      background: var(--panel); text-align: left; cursor: pointer; box-shadow: 0 1px 0 rgba(31,36,48,.04);
+      transition: transform .15s ease, box-shadow .15s ease;
+    }
+    .card:hover { transform: translateY(-2px); box-shadow: 0 6px 18px rgba(31,36,48,.08); }
+    .card.is-new { animation: arrive .35s ease; }
+    @keyframes arrive { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+    @media (prefers-reduced-motion: reduce) { .card, .card.is-new { animation: none; transition: none; } }
+    @media (max-width: 480px) { .card { min-height: 0; } }
+
+    .pos { position: absolute; top: 10px; right: 12px; font-size: .72rem; color: var(--muted); }
+    .kicker { margin: 0 0 4px; padding-right: 2.2em; font-size: .72rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--c); }
+    .name { margin: 0 0 4px; font-family: Fredoka, Inter, sans-serif; font-weight: 500; font-size: 1.25rem; line-height: 1.25; }
+    .meta { margin: 0 0 14px; font-size: .85rem; color: var(--muted); }
+    .question { margin: auto 0 0; padding-top: 14px; border-top: 1px solid var(--line); font-family: Fredoka, Inter, sans-serif; font-size: 1.2rem; line-height: 1.4; }
+    .open-hint { margin: 10px 0 0; font-size: .75rem; color: var(--muted); }
+
+    /* Opened card */
+    dialog { width: min(34rem, calc(100% - 32px)); max-height: calc(100% - 32px); padding: 0; border: 0; border-radius: 20px; background: var(--panel); color: var(--ink); box-shadow: 0 20px 60px rgba(31,36,48,.25); }
+    dialog::backdrop { background: rgba(31, 36, 48, .45); }
+    .big { border-top: 12px solid var(--c); padding: 28px 28px 24px; }
+    .big .kicker { font-size: .78rem; }
+    .big .name { font-size: 1.8rem; margin-bottom: 6px; }
+    .big .meta { font-size: .95rem; margin-bottom: 18px; }
+    .facts { margin: 0 0 18px; display: grid; grid-template-columns: auto 1fr; gap: 6px 16px; font-size: .95rem; }
+    .facts dt { color: var(--muted); }
+    .facts dd { margin: 0; }
+    .image { margin: 0 0 18px; font-style: italic; color: #3C4352; }
+    .big .question { margin: 0; padding: 18px 0 0; font-size: clamp(1.4rem, 4.5vw, 1.75rem); line-height: 1.35; }
+    .linklike { margin-top: 14px; padding: 4px 0; border: 0; background: none; color: var(--c); font-size: .9rem; font-weight: 500; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+    .deeper { margin: 10px 0 0; padding-left: 1.2em; }
+    .deeper li { margin: 0 0 6px; font-family: Fredoka, Inter, sans-serif; font-size: 1.1rem; }
+    .close { position: absolute; top: 18px; right: 14px; width: 44px; height: 44px; border: 0; border-radius: 50%; background: transparent; font-size: 1.5rem; line-height: 1; cursor: pointer; }
+    .close:hover { background: rgba(31,36,48,.06); }
+    .error { text-align: center; color: #9B2C2C; }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <header>
+      <h1>Heroine’s Journey Tarot</h1>
+      <p class="intro">Draw one card at a time. Take your time with each question before drawing the next.</p>
+    </header>
+
+    <div class="controls">
+      <button type="button" class="btn btn-primary" id="draw" disabled>Draw a card</button>
+      <button type="button" class="btn" id="shuffle" disabled>Shuffle</button>
+      <button type="button" class="btn" id="reset" disabled>Start over</button>
+    </div>
+    <p class="count" id="count">Loading the deck…</p>
+    <p class="status" id="status" aria-live="polite"></p>
+    <div class="empty-note" id="empty" hidden>
+      <p>All the cards have been drawn.</p>
+      <button type="button" class="btn btn-primary" id="reset2">Start over</button>
+    </div>
+
+    <div class="legend" aria-hidden="true">
+      <span style="--c: var(--major)"><i></i>Major arcana</span>
+      <span style="--c: var(--story)"><i></i>Story · Pens</span>
+      <span style="--c: var(--emotions)"><i></i>Emotions · Drops</span>
+      <span style="--c: var(--body)"><i></i>Body · Hands</span>
+      <span style="--c: var(--wants)"><i></i>Wants · Lanterns</span>
+    </div>
+
+    <h2 class="sr-only" style="position:absolute;left:-9999px">Your spread</h2>
+    <div class="table" id="table"></div>
+  </main>
+
+  <dialog id="dialog" aria-labelledby="big-name">
+    <button type="button" class="close" id="close" aria-label="Close">×</button>
+    <div id="big"></div>
+  </dialog>
+
+  <script>
+  (function () {
+    'use strict';
+    var DECK_URL = '/heroines-journey-deck.json';
+    var SUIT_COLOUR = { Story: 'var(--story)', Emotions: 'var(--emotions)', Body: 'var(--body)', Wants: 'var(--wants)' };
+
+    var allCards = [];   // the whole deck, as loaded
+    var deck = [];       // cards still to draw, shuffled
+    var drawn = [];      // cards on the table, in the order drawn
+
+    var $ = function (id) { return document.getElementById(id); };
+    var drawBtn = $('draw'), shuffleBtn = $('shuffle'), resetBtn = $('reset');
+    var table = $('table'), countEl = $('count'), statusEl = $('status'), emptyEl = $('empty');
+    var dialog = $('dialog'), big = $('big');
+
+    // Unbiased random whole number in [0, n), from the browser's secure random source when it has one.
+    function randomInt(n) {
+      if (window.crypto && crypto.getRandomValues) {
+        var max = Math.floor(4294967296 / n) * n, buf = new Uint32Array(1);
+        do { crypto.getRandomValues(buf); } while (buf[0] >= max);
+        return buf[0] % n;
+      }
+      return Math.floor(Math.random() * n);
+    }
+    // Fisher–Yates shuffle, in place.
+    function shuffle(list) {
+      for (var i = list.length - 1; i > 0; i--) {
+        var j = randomInt(i + 1), t = list[i];
+        list[i] = list[j]; list[j] = t;
+      }
+      return list;
+    }
+
+    function el(tag, cls, text) {
+      var n = document.createElement(tag);
+      if (cls) n.className = cls;
+      if (text != null && text !== '') n.textContent = text;
+      return n;
+    }
+    function colourOf(c) { return c.type === 'major' ? 'var(--major)' : (SUIT_COLOUR[c.suit] || 'var(--muted)'); }
+
+    // The lines each card type shows, top to bottom.
+    function describe(c) {
+      if (c.type === 'major') {
+        return {
+          kicker: 'Major arcana' + (c.row ? ' · ' + c.row : ''),
+          name: (c.number != null ? c.number + ' · ' : '') + c.name,
+          meta: c.keywords || '',
+          facts: [['Row', c.row], ['Keywords', c.keywords]],
+          image: c.image,
+          imageFirst: true   // majors: number and name, image, keywords, key question
+        };
+      }
+      if (c.type === 'court') {
+        return {
+          kicker: (c.role || '') + (c.suit ? ' · ' + c.suit : ''),
+          name: c.name,
+          meta: c.description || '',
+          facts: [['Role', c.role],
+                  ['Suit', [c.suit, c.symbol].filter(Boolean).join(' · ')],
+                  ['Body centre', c.bodyCentre], ['Element', c.element],
+                  ['Description', c.description]],
+          image: c.image
+        };
+      }
+      return { // numbered minor
+        kicker: [c.suit, c.bodyCentre].filter(Boolean).join(' · '),
+        name: c.name,
+        meta: c.theme ? 'Theme: ' + c.theme : '',
+        facts: [['Suit', [c.suit, c.symbol].filter(Boolean).join(' · ')], ['Body centre', c.bodyCentre],
+                ['Element', c.element], ['Theme', c.theme]],
+        image: c.image
+      };
+    }
+
+    function tableCard(c, pos, isNew) {
+      var d = describe(c);
+      var b = el('button', 'card' + (isNew ? ' is-new' : ''));
+      b.type = 'button';
+      b.style.setProperty('--c', colourOf(c));
+      b.setAttribute('aria-label', 'Card ' + pos + ': ' + c.name + '. ' + c.keyQuestion + ' Open for details.');
+      b.appendChild(el('span', 'pos', String(pos)));
+      b.appendChild(el('p', 'kicker', d.kicker));
+      b.appendChild(el('p', 'name', d.name));
+      if (d.meta) b.appendChild(el('p', 'meta', d.meta));
+      b.appendChild(el('p', 'question', c.keyQuestion));
+      b.appendChild(el('p', 'open-hint', 'Open card'));
+      b.addEventListener('click', function () { openCard(c, b); });
+      return b;
+    }
+
+    var opener = null;
+    function openCard(c, from) {
+      opener = from;
+      var d = describe(c);
+      big.innerHTML = '';
+      var wrap = el('div', 'big');
+      wrap.style.setProperty('--c', colourOf(c));
+      wrap.appendChild(el('p', 'kicker', d.kicker));
+      var h = el('h2', 'name', d.name); h.id = 'big-name';
+      wrap.appendChild(h);
+      if (c.type === 'court' && c.roleDescription) wrap.appendChild(el('p', 'meta', c.roleDescription));
+      if (d.imageFirst && d.image) wrap.appendChild(el('p', 'image', d.image));
+      var dl = el('dl', 'facts');
+      d.facts.forEach(function (f) {
+        if (!f[1]) return;
+        dl.appendChild(el('dt', '', f[0]));
+        dl.appendChild(el('dd', '', f[1]));
+      });
+      if (dl.childNodes.length) wrap.appendChild(dl);
+      if (d.image && !d.imageFirst) wrap.appendChild(el('p', 'image', d.image));
+      wrap.appendChild(el('p', 'question', c.keyQuestion));
+      var more = (c.followUps || []).filter(Boolean);
+      if (more.length) {
+        var link = el('button', 'linklike', 'Go deeper');
+        link.type = 'button';
+        link.setAttribute('aria-expanded', 'false');
+        var list = el('ul', 'deeper');
+        list.hidden = true;
+        list.id = 'deeper-list';
+        link.setAttribute('aria-controls', list.id);
+        more.forEach(function (q) { list.appendChild(el('li', '', q)); });
+        link.addEventListener('click', function () {
+          list.hidden = !list.hidden;
+          link.setAttribute('aria-expanded', String(!list.hidden));
+          link.textContent = list.hidden ? 'Go deeper' : 'Hide';
+        });
+        wrap.appendChild(link);
+        wrap.appendChild(list);
+      }
+      big.appendChild(wrap);
+      if (dialog.showModal) dialog.showModal(); else dialog.setAttribute('open', '');
+    }
+    function closeCard() {
+      if (dialog.close) dialog.close(); else dialog.removeAttribute('open');
+    }
+    $('close').addEventListener('click', closeCard);
+    dialog.addEventListener('click', function (e) { if (e.target === dialog) closeCard(); }); // click outside
+    dialog.addEventListener('close', function () { if (opener) opener.focus(); });
+
+    function update() {
+      var total = allCards.length;
+      countEl.textContent = deck.length + ' of ' + total + ' left';
+      drawBtn.disabled = deck.length === 0;
+      shuffleBtn.disabled = deck.length < 2;
+      resetBtn.disabled = drawn.length === 0;
+      emptyEl.hidden = !(total && deck.length === 0);
+    }
+
+    function draw() {
+      if (!deck.length) return;
+      var c = deck.pop();          // the deck is already shuffled, so the top card is a random one
+      drawn.push(c);
+      var node = tableCard(c, drawn.length, true);
+      table.appendChild(node);
+      statusEl.textContent = 'You drew ' + c.name + '.';
+      update();
+      if (deck.length === 0) statusEl.textContent = 'You drew ' + c.name + '. That was the last card.';
+      if (node.scrollIntoView && node.getBoundingClientRect().bottom > window.innerHeight) {
+        try { node.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); } catch (e) { node.scrollIntoView(false); }
+      }
+    }
+    function reshuffle() {
+      shuffle(deck);
+      statusEl.textContent = 'Shuffled the ' + deck.length + ' cards still in the deck.';
+    }
+    function startOver() {
+      drawn = [];
+      table.innerHTML = '';
+      deck = shuffle(allCards.slice());
+      statusEl.textContent = 'Fresh deck of ' + deck.length + ', shuffled.';
+      update();
+      drawBtn.focus();
+    }
+
+    drawBtn.addEventListener('click', draw);
+    shuffleBtn.addEventListener('click', reshuffle);
+    resetBtn.addEventListener('click', startOver);
+    $('reset2').addEventListener('click', startOver);
+
+    fetch(DECK_URL, { cache: 'no-cache' })
+      .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+      .then(function (data) {
+        allCards = (data && data.cards || []).filter(function (c) { return c && c.id && c.name; });
+        if (!allCards.length) throw new Error('no cards');
+        deck = shuffle(allCards.slice());
+        statusEl.textContent = '';
+        update();
+      })
+      .catch(function () {
+        countEl.textContent = '';
+        countEl.className = 'count error';
+        countEl.textContent = 'The deck couldn’t be loaded. Please refresh the page.';
+      });
+  })();
+  </script>
+</body>
+</html>
